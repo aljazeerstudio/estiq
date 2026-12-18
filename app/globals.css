@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Design tokens ----------
+   Estiq follows the ALJAZEER Studio language: near-black graphite and off-white paper, one cyan
+   signature accent, oversized tightly-tracked display type against small uppercase mono labels,
+   square corners, hairlines instead of cards and shadows, a faint film grain.
+   Dark is their graphite as is; light inverts it onto their off-white. Pages only use these tokens. */
+:root {
+  color-scheme: light;
+  --bg: #f4f4f0;
+  --surface: #fafaf7;
+  --surface-2: #ecebe5;
+  --surface-3: #e2e1da;
+  --line: rgb(8 9 11 / 0.1);
+  --line-strong: rgb(8 9 11 / 0.22);
+  --ink: #08090b;
+  --ink-2: #3b3e45;
+  --ink-3: #6c7079;
+  --inverse: #f4f4f0;
+
+  /* The one accent. Deeper on paper so it reads; the studio's own cyan on graphite. */
+  --accent: #0a93b3;
+  --accent-ink: #0b6f88;
+  --accent-soft: rgb(10 147 179 / 0.1);
+  --on-accent: #ffffff;
+
+  --good: #2f7d4f;
+  --good-bg: rgb(47 125 79 / 0.1);
+  --warn: #9a6400;
+  --warn-bg: rgb(214 150 20 / 0.14);
+  --bad: #b8402c;
+  --bad-bg: rgb(184 64 44 / 0.1);
+
+  /* Charts. Single series use the accent. Categorical slots in fixed order, validated for colour
+     vision deficiency on this surface; c2 and c4 are under 3:1 here, so charts using them always
+     print their numbers (legend values or a table). c0 is the neutral for "rest / other". */
+  --c1: #0a93b3;
+  --c2: #f47230;
+  --c3: #6a4ce2;
+  --c4: #f2a600;
+  --c0: #c9c8c1;
+  --grid: rgb(8 9 11 / 0.07);
+  --axis: rgb(8 9 11 / 0.3);
+
+  --scrim: rgb(8 9 11 / 0.4);
+  --grain-opacity: 0.035;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #08090b;
+  --surface: #101217;
+  --surface-2: #16191f;
+  --surface-3: #1e222a;
+  --line: rgb(255 255 255 / 0.12);
+  --line-strong: rgb(255 255 255 / 0.24);
+  --ink: #f4f4f0;
+  --ink-2: #c9cbcf;
+  --ink-3: #969aa3;
+  --inverse: #08090b;
+
+  --accent: #6de7ff;
+  --accent-ink: #6de7ff;
+  --accent-soft: rgb(109 231 255 / 0.12);
+  --on-accent: #08090b;
+
+  --good: #6fd39a;
+  --good-bg: rgb(111 211 154 / 0.12);
+  --warn: #f2c063;
+  --warn-bg: rgb(242 192 99 / 0.12);
+  --bad: #ff8a73;
+  --bad-bg: rgb(255 138 115 / 0.12);
+
+  --c1: #16a9c8;
+  --c2: #e76624;
+  --c3: #9887ef;
+  --c4: #d28e05;
+  --c0: #3a3e46;
+  --grid: rgb(255 255 255 / 0.07);
+  --axis: rgb(255 255 255 / 0.3);
+
+  --scrim: rgb(0 0 0 / 0.6);
+  --grain-opacity: 0.05;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-inverse: var(--inverse);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-on-accent: var(--on-accent);
+  --color-good: var(--good);
+  --color-good-bg: var(--good-bg);
+  --color-warn: var(--warn);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad: var(--bad);
+  --color-bad-bg: var(--bad-bg);
+  --color-scrim: var(--scrim);
+
+  --font-sans: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Square corners throughout; rounded-full (avatars, dots) stays round. */
+  --radius-xs: 0px;
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-2xl: 0px;
+  --radius-3xl: 0px;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Base ---------- */
+html,
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--inverse);
+}
+
+* {
+  border-color: var(--line);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Type ---------- */
+/* Display: wide, heavy-ish, tightly tracked. */
+.font-display {
+  font-variation-settings: "wdth" 112;
+  font-weight: 560;
+  letter-spacing: -0.035em;
+}
+.font-wide {
+  font-variation-settings: "wdth" 118;
+}
+/* Mono labels: small, uppercase, wide-tracked. */
+.label {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Film grain over everything, as on the studio site. Never catches the pointer. */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Masked line reveal for headings. */
+@keyframes rise {
+  from {
+    transform: translate3d(0, 108%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+.reveal {
+  display: block;
+  overflow: hidden;
+}
+.reveal > span {
+  display: block;
+  animation: rise 0.9s var(--ease-out) both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.fade-up {
+  animation: fade-up 0.6s var(--ease-out) both;
+}
+
+/* Scroll cue / progress tick moving along a hairline. */
+@keyframes tick {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(400%);
+  }
+}
+
+.select-chevron {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%23969aa3' stroke-width='1.6' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.recharts-wrapper *:focus {
+  outline: none;
+}
+
+.grid > *,
+main {
+  min-width: 0;
+}
+
+/* Phones: iOS Safari zooms into any field whose text is under 16px. */
+@media (max-width: 639.98px) {
+  input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
