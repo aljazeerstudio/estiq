@@ -1,0 +1,5 @@
+# Normalise line endings in the repository (the project is developed on Windows).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
